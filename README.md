@@ -38,3 +38,9 @@ TravelTracker/
     SummaryView.swift        Yearly summary + CSV export
     SettingsView.swift       Currency + mileage rate
 ```
+
+## WHOOP Dashboard
+
+`whoop-app/` (web dashboard) and `WhoopDashboard/` (iPhone, iPad and Mac app target in the same project) show your
+own WHOOP recovery, HRV, sleep and strain from the official WHOOP API, plus live heart rate from the band over
+Bluetooth in the app. See [whoop-app/README.md](whoop-app/README.md).

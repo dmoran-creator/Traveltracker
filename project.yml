@@ -44,9 +44,17 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: ca.rpsl.WhoopDashboard
             CFBundleURLSchemes: [whoopdash]
+        NSBluetoothAlwaysUsageDescription: Connects to your WHOOP band to show your live heart rate.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    scheme: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ca.rpsl.WhoopDashboard
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: YES
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": WhoopDashboard/WhoopDashboard-Mac.entitlements
         SWIFT_VERSION: "5.0"
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"

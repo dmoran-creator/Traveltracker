@@ -37,6 +37,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Build WHOOP Dashboard for Mac (Catalyst)
+        run: |
+          xcodebuild \
+            -project TravelTracker.xcodeproj \
+            -scheme WhoopDashboard \
+            -destination 'generic/platform=macOS,variant=Mac Catalyst' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
   whoop-web:
     runs-on: ubuntu-latest
     steps:

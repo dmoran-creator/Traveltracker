@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WHOOP Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div>
+        <h1>WHOOP Dashboard</h1>
+        <p class="sub" id="who"></p>
+      </div>
+      <div class="actions" id="actions" hidden>
+        <div class="range" role="group" aria-label="Date range">
+          <button data-days="7">7 days</button>
+          <button data-days="30" aria-pressed="true">30 days</button>
+          <button data-days="90">90 days</button>
+          <button data-days="180">180 days</button>
+        </div>
+        <a class="btn" id="csv" href="/api/export.csv?days=30">Download CSV</a>
+        <button class="btn ghost" id="refresh">Refresh</button>
+        <button class="btn ghost" id="logout">Disconnect</button>
+      </div>
+    </header>
+
+    <div class="banner" id="demo-banner" hidden>
+      Demo mode: everything on this page is <strong>simulated data</strong>, not from a WHOOP account.
+    </div>
+
+    <section class="card setup" id="setup" hidden>
+      <h2>Set up your WHOOP connection</h2>
+      <ol>
+        <li>Sign in at <strong>developer-dashboard.whoop.com</strong> with your WHOOP account and create an app.</li>
+        <li>Add this redirect URL to the app: <code id="redirect-uri"></code></li>
+        <li>Select the scopes: read:recovery, read:sleep, read:cycles, read:workout, read:profile, read:body_measurement.</li>
+        <li>Copy <code>.env.example</code> to <code>.env</code> in the <code>whoop-app</code> folder, paste in the client ID and secret, then restart the server.</li>
+      </ol>
+    </section>
+
+    <section class="card connect" id="connect" hidden>
+      <h2>Connect your WHOOP account</h2>
+      <p>You'll sign in on WHOOP's site and approve read-only access. Your tokens stay in a file on this computer.</p>
+      <a class="btn primary" href="/login">Connect WHOOP</a>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="loading" id="loading" hidden>Loading your WHOOP data…</p>
+
+    <main id="dash" hidden>
+      <section class="tiles" id="tiles" aria-label="Latest values"></section>
+
+      <section class="card">
+        <h2>Recovery</h2>
+        <p class="chart-sub">Daily recovery score, %</p>
+        <ul class="legend" aria-label="Recovery zones">
+          <li><span class="key status-good" aria-hidden="true">▲</span>Green 67–100%</li>
+          <li><span class="key status-warning" aria-hidden="true">■</span>Yellow 34–66%</li>
+          <li><span class="key status-critical" aria-hidden="true">▼</span>Red 0–33%</li>
+        </ul>
+        <div class="chart" id="chart-recovery"></div>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <h2>Heart rate variability</h2>
+          <p class="chart-sub">HRV (rMSSD) during sleep, ms</p>
+          <div class="chart" id="chart-hrv"></div>
+        </section>
+        <section class="card">
+          <h2>Resting heart rate</h2>
+          <p class="chart-sub">Beats per minute, during sleep</p>
+          <div class="chart" id="chart-rhr"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Sleep</h2>
+        <p class="chart-sub">Hours asleep per night, by stage</p>
+        <ul class="legend" aria-label="Sleep stages">
+          <li><span class="swatch s1" aria-hidden="true"></span>Deep (SWS)</li>
+          <li><span class="swatch s2" aria-hidden="true"></span>REM</li>
+          <li><span class="swatch s3" aria-hidden="true"></span>Light</li>
+        </ul>
+        <div class="chart" id="chart-sleep"></div>
+      </section>
+
+      <section class="card">
+        <h2>Day strain</h2>
+        <p class="chart-sub">WHOOP strain, 0–21</p>
+        <div class="chart" id="chart-strain"></div>
+      </section>
+
+      <section class="card">
+        <h2>Workouts</h2>
+        <div class="table-wrap"><table id="workouts"></table></div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>Table view: every day in this range</summary>
+          <div class="table-wrap"><table id="daily"></table></div>
+        </details>
+      </section>
+
+      <p class="foot" id="foot"></p>
+    </main>
+  </div>
+</body>
+</html>

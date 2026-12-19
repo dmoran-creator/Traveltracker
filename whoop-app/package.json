@@ -1,0 +1,13 @@
+{
+  "name": "whoop-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal local dashboard for your own WHOOP data via the official WHOOP API.",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test test/*.test.js"
+  }
+}

@@ -26,3 +26,24 @@ jobs:
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Build WHOOP Dashboard for iOS Simulator
+        run: |
+          xcodebuild \
+            -project TravelTracker.xcodeproj \
+            -target WhoopDashboard \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  whoop-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test WHOOP web dashboard
+        working-directory: whoop-app
+        run: npm test
